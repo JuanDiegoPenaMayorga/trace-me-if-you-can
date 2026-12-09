@@ -1,0 +1,16 @@
+# Go (binarios Linux y Windows)
+/services/publisher/publisher
+/services/consumer/consumer
+*.exe
+*.test
+*.out
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Docker / Local data
+.env
+data/
+volumes/
