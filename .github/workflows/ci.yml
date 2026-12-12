@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-repo:
+    name: Validate-repo
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Validate YAML and Docker Compose files
+        run: |
+          python3 -c '
+          import glob, yaml
+          for f in glob.glob("**/*.y*ml", recursive=True):
+              with open(f) as stream:
+                  yaml.safe_load(stream)
+              print(f"OK: {f}")
+          '
